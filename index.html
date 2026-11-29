@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Любимой мамочке и любимой тёте с Днём Матери! ❤️</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Petals Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <span class="heart-pulse">❤️</span> Для Мамы и Тёти
+      </a>
+      <ul class="nav-links">
+        <li><a href="#letters">Письма</a></li>
+        <li><a href="#reasons">Почему любим</a></li>
+        <li><a href="#gallery">Фотографии</a></li>
+        <li><a href="#bouquet">Букет</a></li>
+        <li><a href="#promises">Обещания</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="music-toggle" class="btn-icon" title="Включить нежную мелодию" aria-label="Музыка">
+          <span id="music-icon">🎵</span>
+        </button>
+        <button id="header-love-btn" class="btn btn-sm btn-pink">
+          Любим вас! ✨
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="hero" class="hero-section">
+    <div class="hero-particles"></div>
+    <div class="container hero-content">
+      <div class="badge-pill fade-in">
+        <span class="badge-icon">🌸</span> С Днём Матери — нашим двум самым дорогим женщинам!
+      </div>
+      
+      <h1 class="hero-title fade-in delay-1">
+        Мамочка и тётя, вы наше <br><span class="highlight-text">счастье, тепло и вдохновение!</span>
+      </h1>
+      
+      <p class="hero-subtitle fade-in delay-2">
+        Этот сайт создан двумя братьями для любимой мамы и любимой тёти, которая стала для нас второй мамой. <br class="hide-mobile">
+        Спасибо за вашу двойную заботу, безграничную любовь и за то, что вы всегда рядом с нами!
+      </p>
+
+      <div class="hero-buttons fade-in delay-3">
+        <a href="#letters" class="btn btn-primary">
+          <span>Прочитать письма</span> 💌
+        </a>
+        <a href="#gallery" class="btn btn-secondary">
+          <span>Наши воспоминания</span> 📸
+        </a>
+        <button id="hero-confetti-btn" class="btn btn-accent">
+          <span>Обнять обеих!</span> 🤗
+        </button>
+      </div>
+
+      <!-- Featured Family Polaroids in Hero -->
+      <div class="hero-polaroids fade-in delay-3">
+        <div class="polaroid-card tilt-left">
+          <img src="images/mom-with-sons-graduation.jpg" alt="Мама и сыновья на выпускном" class="polaroid-img">
+          <div class="polaroid-caption">Мамочка и сыновья ❤️</div>
+        </div>
+        <div class="polaroid-card tilt-right">
+          <img src="images/aunt-solo.jpg" alt="Любимая тётя" class="polaroid-img">
+          <div class="polaroid-caption">Любимая Тётя 🌷</div>
+        </div>
+      </div>
+
+      <!-- Quick stat badges -->
+      <div class="hero-stats fade-in delay-4">
+        <div class="stat-card">
+          <div class="stat-icon">👩‍👧‍👦</div>
+          <div class="stat-number">2 мамы</div>
+          <div class="stat-label">самые родные и дорогие</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💖</div>
+          <div class="stat-number">∞</div>
+          <div class="stat-label">наша любовь к вам обеим</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👦👦</div>
+          <div class="stat-number">2 защитника</div>
+          <div class="stat-label">ваши сыновья и племянники</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-down-indicator">
+      <a href="#letters">
+        <span class="arrow">↓</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Letters Section (Tabs for Mom and Aunt) -->
+    <section id="letters" class="section letter-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="sub-heading">Слова от самого сердца</span>
+          <h2 class="section-title">Письма для наших любимых</h2>
+          <div class="title-divider">💌</div>
+          <p class="section-desc">
+            Мы написали два особенных послания — для мамочки и для нашей любимой тёти, нашей второй мамы!
+          </p>
+        </div>
+
+        <!-- Letter Navigation Tabs -->
+        <div class="letter-nav-tabs">
+          <button class="letter-tab-btn active" data-letter="mom">
+            <span class="tab-emoji">🌸</span> Любимой Маме
+          </button>
+          <button class="letter-tab-btn" data-letter="aunt">
+            <span class="tab-emoji">🌷</span> Любимой Тёте (второй маме)
+          </button>
+        </div>
+
+        <!-- Letter 1: To Mom -->
+        <div id="letter-mom" class="letter-card letter-pane active">
+          <div class="letter-stamp">
+            <span class="stamp-icon">💌</span>
+            <span class="stamp-text">Мамочке</span>
+          </div>
+
+          <div class="letter-body">
+            <div class="letter-header-flex">
+              <img src="images/mom-solo.jpg" alt="Любимая мама" class="letter-avatar">
+              <p class="letter-salutation">Дорогая наша, самая любимая мамочка!</p>
+            </div>
+            
+            <p>
+              Сегодня, в День Матери, мы хотим сказать тебе главное: ты — наш свет, наша опора и начало всего самого доброго в нашей жизни. 
+            </p>
+            
+            <p>
+              Спасибо за твои ласковые руки, за бессонные ночи, за нежность и терпение, с которыми ты нас растила и продолжаешь оберегать. За твой вкусный домашний уют, за веру в нас, когда мы сами сомневались, и за то, что рядом с тобой мы всегда чувствуем себя дома.
+            </p>
+
+            <p>
+              Мы с братом растём, но для нас ты навсегда — номер один. Мы безумно гордимся тобой и обещаем всегда быть твоей надёжной поддержкой и защитой.
+            </p>
+
+            <p class="letter-highlight">
+              Пусть твои прекрасные глаза всегда светятся счастьем, а на душе будет покой и радость. Мы тебя безумно любим!
+            </p>
+
+            <div class="letter-signature">
+              <div class="sig-note">С бесконечной любовью и благодарностью,</div>
+              <div class="sig-names">Твои любящие сыновья ❤️</div>
+              <div class="sig-sub">(старший сын и младший брат)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Letter 2: To Aunt (Second Mom) -->
+        <div id="letter-aunt" class="letter-card letter-pane">
+          <div class="letter-stamp">
+            <span class="stamp-icon">🌷</span>
+            <span class="stamp-text">Тёте</span>
+          </div>
+
+          <div class="letter-body">
+            <div class="letter-header-flex">
+              <img src="images/aunt-solo.jpg" alt="Любимая тётя" class="letter-avatar">
+              <p class="letter-salutation">Любимая наша тётя — вторая мама!</p>
+            </div>
+            
+            <p>
+              Для нас ты никогда не была «просто родственницей» — с самого детства ты стала для нас второй мамой. 
+              Твоя доброта, тепло и искреннее участие делают нашу семью по-настоящему крепкой и счастливой.
+            </p>
+            
+            <p>
+              Спасибо за то, что ты всегда рядом: за твои мудрые советы, за душевные разговоры, за праздники, которые ты превращаешь в сказку, и за ту заботу, которой ты щедро окружаешь нас с братом наравне с мамой.
+            </p>
+
+            <p>
+              Мы невероятно счастливы и благодарны судьбе, что у нас есть ты. Знать, что за нашей спиной стоят две такие потрясающие женщины — это наше главное богатство и гордость!
+            </p>
+
+            <p class="letter-highlight">
+              С праздником тебя, наша родная! Будь самой здоровой, красивой, счастливой и жизнерадостной. Мы тебя очень сильно любим!
+            </p>
+
+            <div class="letter-signature">
+              <div class="sig-note">Твои преданные и любящие,</div>
+              <div class="sig-names">Сыновья и племянники 💖</div>
+              <div class="sig-sub">(старший и младший брат)</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Reasons Section -->
+    <section id="reasons" class="section reasons-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="sub-heading">Двойное счастье в нашей жизни</span>
+          <h2 class="section-title">Почему вы обе — самые лучшие на свете</h2>
+          <div class="title-divider">💖</div>
+          <p class="section-desc">
+            Нам невероятно повезло расти в окружении вашей заботы, мудрости и бесконечной любви!
+          </p>
+        </div>
+
+        <div class="reasons-grid">
+          <div class="reason-card">
+            <div class="reason-icon">🫂</div>
+            <h3>Двойная забота и тепло</h3>
+            <p>В любой ситуации мы знаем: у нас есть сразу две опоры, два любящих сердца, которые всегда выслушают и обнимут.</p>
+          </div>
+
+          <div class="reason-card">
+            <div class="reason-icon">✨</div>
+            <h3>Ваши лучезарные улыбки</h3>
+            <p>Когда вы улыбаетесь и смеетесь вместе, весь наш дом наполняется уютом, праздником и настоящим светом.</p>
+          </div>
+
+          <div class="reason-card">
+            <div class="reason-icon">🍲</div>
+            <h3>Уют и семейные традиции</h3>
+            <p>Ваши кулинарные шедевры, тёплые чаепития и душевные посиделки — самые дорогие воспоминания нашего детства.</p>
+          </div>
+
+          <div class="reason-card">
+            <div class="reason-icon">🛡️</div>
+            <h3>Непоколебимая вера в нас</h3>
+            <p>Вы обе всегда верите в наши силы и вдохновляете нас расти сильными, добрыми и уверенными мужчинами.</p>
+          </div>
+
+          <div class="reason-card">
+            <div class="reason-icon">🌸</div>
+            <h3>Ваша красота и грация</h3>
+            <p>Вы у нас самые молодые, стильные, очаровательные и красивые! Мы восхищаемся вами каждый день.</p>
+          </div>
+
+          <div class="reason-card">
+            <div class="reason-icon">🕊️</div>
+            <h3>Ваши золотые сердца</h3>
+            <p>Вы делитесь душевной щедростью без остатка. Иметь такую маму и такую тётю — величайшее счастье в жизни.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Compliment Generator -->
+        <div class="compliment-box">
+          <div class="compliment-icon">🎁</div>
+          <h3 class="compliment-title">Нажмите, чтобы получить тёплые слова от сыновей и племянников:</h3>
+          <div id="compliment-text" class="compliment-display">
+            «Мама и тётя, вы — наше двойное сокровище!»
+          </div>
+          <button id="compliment-btn" class="btn btn-pink">
+            Получить ещё тёплые слова ✨
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="sub-heading">Памятные кадры нашей семьи</span>
+          <h2 class="section-title">Галерея любимых моментов</h2>
+          <div class="title-divider">📸</div>
+          <p class="section-desc">
+            Здесь собраны кадры с мамой, тётей и с нами. Каждое фото хранит тепло и радость наших общих дней!
+          </p>
+        </div>
+
+        <!-- Gallery Filter Buttons -->
+        <div class="gallery-filters">
+          <button class="filter-btn active" data-filter="all">Все фото (8)</button>
+          <button class="filter-btn" data-filter="mom">Мама 🌸</button>
+          <button class="filter-btn" data-filter="aunt">Тётя 🌷</button>
+          <button class="filter-btn" data-filter="family">Вместе с нами 👦👦</button>
+          <button class="filter-btn" data-filter="brothers">Братья ✌️</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" id="gallery-grid">
+          
+          <!-- Photo 1: Mom with sons graduation -->
+          <div class="gallery-item" data-category="mom family">
+            <div class="photo-card">
+              <div class="photo-frame">
+                <img src="images/mom-with-sons-graduation.jpg" alt="Мамочка и оба сына на выпускном" class="gallery-img" data-caption="Главный семейный день — выпускной 2024! Мамочка, спасибо за твоё тепло, веру и поддержку. Твои защитники всегда рядом!">
+                <div class="photo-overlay">
+                  <span class="zoom-icon">🔍</span>
+                </div>
+              </div>
+              <div class="photo-meta">
+                <span class="photo-tag">Семья • Выпускной 2024</span>
+                <p class="photo-desc">Мамочка и сыновья на выпускном ❤️</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 2: Mom Solo -->
+          <div class="gallery-item" data-category="mom">
+            <div class="photo-card">
+              <div class="photo-frame">
+                <img src="images/mom-solo.jpg" alt="Любимая мама" class="gallery-img" data-caption="Самая красивая, обаятельная и нежная мама на свете! Твоя улыбка освещает весь наш мир 🌸">
+                <div class="photo-overlay">
+                  <span class="zoom-icon">🔍</span>
+                </div>
+              </div>
+              <div class="photo-meta">
+                <span class="photo-tag">Красавица мама</span>
+                <p class="photo-desc">Любимая и неповторимая мама 🌸</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 3: Aunt Solo -->
+          <div class="gallery-item" data-category="aunt">
+            <div class="photo-card">
+              <div class="photo-frame">
+                <img src="images/aunt-solo.jpg" alt="Любимая тётя в океанариуме" class="gallery-img" data-caption="Наша лучезарная, любимая тётя! Спасибо за твоё открытое сердце и за то, что ты стала нашей второй мамой 🌷">
+                <div class="photo-overlay">
+                  <span class="zoom-icon">🔍</span>
+                </div>
+              </div>
+              <div class="photo-meta">
+                <span class="photo-tag tag-aunt">Вторая мама</span>
+                <p class="photo-desc">Любимая тётя в океанариуме 🌷</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 4: Aunt with older brother -->
+          <div class="gallery-item" data-category="aunt family">
+            <div class="photo-card">
+              <div class="photo-frame">
+                <img src="images/aunt-with-older-brother.jpg" alt="Тётя и старший сын" class="gallery-img" data-caption="Тёплые моменты с любимой тётей в океанариуме. Спасибо за душевные разговоры и искреннюю заботу!">
+                <div class="photo-overlay">
+                  <span class="zoom-icon">🔍</span>
+                </div>
+              </div>
+              <div class="photo-meta">
+                <span class="photo-tag tag-aunt">Тётя и старший</span>
+                <p class="photo-desc">Поездка в океанариум 🐠</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 5: Aunt with younger brother -->
+          <div class="gallery-item" data-category="aunt family">
+            <div class="photo-card">
+              <div class="photo-frame">
+                <img src="images/aunt-with-younger-brother.jpg" alt="Тётя и младший брат" class="gallery-img" data-caption="Младший брат с любимой тётей на прогулке. В твоих объятиях всегда так тепло и спокойно!">
+                <div class="photo-overlay">
+                  <span class="zoom-icon">🔍</span>
+                </div>
+              </div>
+              <div class="photo-meta">
+                <span class="photo-tag tag-aunt">Тётя и младший</span>
+                <p class="photo-desc">Объятия на прогулке 🏰</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 6: Two brothers in Moscow -->
+          <div class="gallery-item" data-category="family brothers">
+            <div class="photo-card">
+              <div class="photo-frame">
+                <img src="images/brothers-together.jpg" alt="Два брата на Красной площади" class="gallery-img" data-caption="Мы с братом на Красной площади — два ваших защитника, готовые горы свернуть ради мамы и тёти!">
+                <div class="photo-overlay">
+                  <span class="zoom-icon">🔍</span>
+                </div>
+              </div>
+              <div class="photo-meta">
+                <span class="photo-tag tag-together">Братья • Москва</span>
+                <p class="photo-desc">Два брата — ваши защитники 👦👦</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 7: Younger brother selfie -->
+          <div class="gallery-item" data-category="family brothers">
+            <div class="photo-card">
+              <div class="photo-frame">
+                <img src="images/younger-brother-funny.jpg" alt="Младший брат передает привет" class="gallery-img" data-caption="Наш любимый мелкий шлёт самые искренние обнимашки и улыбки любимой маме и любимой тёте! пхпхп ❤️">
+                <div class="photo-overlay">
+                  <span class="zoom-icon">🔍</span>
+                </div>
+              </div>
+              <div class="photo-meta">
+                <span class="photo-tag">Младший брат 😄</span>
+                <p class="photo-desc">Младший передает привет! пхпхп ❤️</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 8: Older brother -->
+          <div class="gallery-item" data-category="family brothers">
+            <div class="photo-card">
+              <div class="photo-frame">
+                <img src="images/older-brother.jpg" alt="Старший сын" class="gallery-img" data-caption="Старший сын всегда на связи — готов помочь, поддержать и защитить наших двух любимых мам!">
+                <div class="photo-overlay">
+                  <span class="zoom-icon">🔍</span>
+                </div>
+              </div>
+              <div class="photo-meta">
+                <span class="photo-tag">Старший брат ✌️</span>
+                <p class="photo-desc">Всегда на страже вашего уюта ✌️</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Quick photo replacement tool for user -->
+        <div class="photo-helper-box">
+          <div class="helper-content">
+            <div class="helper-icon">💡</div>
+            <div>
+              <h4>Хотите быстро загрузить свои реальные фото?</h4>
+              <p>Вы можете выбрать фото мамы, тёти и ваши совместные кадры прямо сейчас через кнопку, либо положить файлы в папку <code>images/</code>.</p>
+            </div>
+          </div>
+          <div class="helper-actions">
+            <label for="quick-photo-input" class="btn btn-sm btn-pink upload-label">
+              <span>Загрузить фото сейчас</span> 📂
+            </label>
+            <input type="file" id="quick-photo-input" accept="image/*" multiple style="display:none;">
+            <button id="reset-photos-btn" class="btn btn-sm btn-secondary" style="display:none;">Вернуть стандартные</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Interactive Bouquet Builder Section -->
+    <section id="bouquet" class="section bouquet-section">
+      <div class="container text-center">
+        <div class="section-header">
+          <span class="sub-heading">Цветы для самых дорогих</span>
+          <h2 class="section-title">Соберите праздничный букет для мамы и тёти</h2>
+          <div class="title-divider">💐</div>
+          <p class="section-desc">
+            Нажимайте на любимые цветы, чтобы собрать огромный пышный букет от сыновей и племянников!
+          </p>
+        </div>
+
+        <div class="flower-selector">
+          <button class="flower-btn" data-flower="Пион" data-symbol="🌸">
+            <span class="flower-emoji">🌸</span>
+            <span class="flower-name">Пион</span>
+          </button>
+          <button class="flower-btn" data-flower="Роза" data-symbol="🌹">
+            <span class="flower-emoji">🌹</span>
+            <span class="flower-name">Роза</span>
+          </button>
+          <button class="flower-btn" data-flower="Тюльпан" data-symbol="🌷">
+            <span class="flower-emoji">🌷</span>
+            <span class="flower-name">Тюльпан</span>
+          </button>
+          <button class="flower-btn" data-flower="Ромашка" data-symbol="🌼">
+            <span class="flower-emoji">🌼</span>
+            <span class="flower-name">Ромашка</span>
+          </button>
+          <button class="flower-btn" data-flower="Гортензия" data-symbol="🌺">
+            <span class="flower-emoji">🌺</span>
+            <span class="flower-name">Гортензия</span>
+          </button>
+        </div>
+
+        <div class="bouquet-display-area">
+          <div class="vase-wrapper">
+            <div id="bouquet-flowers" class="bouquet-flowers">
+              <!-- Dynamically populated flower emojis -->
+              <span class="init-flower">💐</span>
+            </div>
+            <div class="digital-vase">
+              <span class="vase-heart">💖</span>
+              <span class="vase-label">Для Мамы и Тёти</span>
+            </div>
+          </div>
+          
+          <div class="bouquet-stats">
+            <div class="counter-text">
+              В букете уже: <strong id="flower-counter">1</strong> цветок двойной любви!
+            </div>
+            <div id="bouquet-message" class="bouquet-status-msg">
+              Добавьте ещё цветов!
+            </div>
+          </div>
+
+          <div class="bouquet-buttons">
+            <button id="send-bouquet-btn" class="btn btn-primary">
+              Подарить букет маме и тёте с салютом! 🎆
+            </button>
+            <button id="clear-bouquet-btn" class="btn btn-text">
+              Собрать заново
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Promises Section -->
+    <section id="promises" class="section promises-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="sub-heading">Слова настоящих мужчин</span>
+          <h2 class="section-title">Наши обещания маме и тёте</h2>
+          <div class="title-divider">🤝</div>
+          <p class="section-desc">
+            Мы обещаем беречь вас обеих и делать всё, чтобы вы чувствовали себя самыми любимыми и счастливыми!
+          </p>
+        </div>
+
+        <div class="promises-list">
+          <div class="promise-item">
+            <div class="promise-checkbox">✓</div>
+            <div class="promise-text">
+              <h4>Чаще звонить просто так</h4>
+              <p>Звонить обеим без повода, чтобы услышать ваши родные голоса и узнать, как прошёл ваш день.</p>
+            </div>
+          </div>
+
+          <div class="promise-item">
+            <div class="promise-checkbox">✓</div>
+            <div class="promise-text">
+              <h4>Беречь ваше здоровье и покой</h4>
+              <p>Окружать вас заботой и помогать во всем, чтобы ваши руки всегда отдыхали, а сердца были спокойны.</p>
+            </div>
+          </div>
+
+          <div class="promise-item">
+            <div class="promise-checkbox">✓</div>
+            <div class="promise-text">
+              <h4>Быть дружными и достойными братьями</h4>
+              <p>Держаться друг за друга горой, быть гордостью семьи и опорой для вас обеих.</p>
+            </div>
+          </div>
+
+          <div class="promise-item">
+            <div class="promise-checkbox">✓</div>
+            <div class="promise-text">
+              <h4>Дарить радость и поводы для улыбки</h4>
+              <p>Чаще устраивать приятные сюрпризы, дарить цветы и радовать нашими успехами в жизни!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="huge-love-banner text-center">
+          <h3>Мама и Тётя — вы навсегда в наших сердцах!</h3>
+          <p>Спасибо за каждый день вашей двойной заботы и безграничной любви.</p>
+          <button id="final-hug-btn" class="btn btn-accent btn-lg">
+            Крепко обнять маму и тётю ❤️
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal for Photo Gallery -->
+  <div id="lightbox-modal" class="lightbox-modal">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Закрыть">&times;</button>
+      <div class="lightbox-image-wrap">
+        <img id="lightbox-img" src="" alt="Увеличенное фото">
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content text-center">
+      <div class="footer-heart">🌸 ❤️ 🌷</div>
+      <p class="footer-copy">
+        С любовью и бесконечной благодарностью для наших любимых мамы и тёти.<br>
+        От любящих сыновей и племянников. С праздником, наши дорогие!
+      </p>
+      <div class="footer-year">2026 • День Матери</div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
